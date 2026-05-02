@@ -1,0 +1,164 @@
+{
+	"info": {
+		"_postman_id": "470d26b1-b577-4f30-9c4a-8f893804ed38",
+		"name": "API Testing Produk",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49175254",
+		"_collection_link": "https://lunar-module-candidate-46765910-8081635.postman.co/workspace/IRENE-JESSICA-SUNTANTRI-4112220~1b2b2e32-e16c-44ff-87e2-76dea7e79ec8/collection/49175254-470d26b1-b577-4f30-9c4a-8f893804ed38?action=share&source=collection_link&creator=49175254"
+	},
+	"item": [
+		{
+			"name": "Tambah Produk",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 201 Created\", () => pm.response.to.have.status(201));\r",
+							"\r",
+							"const res = pm.response.json();\r",
+							"pm.environment.set(\"id_produk_baru\", res.id);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nama\": \"Mouse Gaming\",\r\n  \"harga\": 500000\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/produk",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"produk"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Cek Detail Produk",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 200 OK\", () => pm.response.to.have.status(200));\r",
+							"\r",
+							"pm.test(\"Nama produk sesuai\", () => {\r",
+							" const res = pm.response.json();\r",
+							" pm.expect(res.nama).to.eql(\"Mouse Gaming\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/produk/{{id_produk_baru}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"produk",
+						"{{id_produk_baru}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Harga Produk",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Harga berhasil diupdate\", () => {\r",
+							" pm.expect(pm.response.json().harga).to.eql(750000);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nama\": \"Mouse Gaming Wireless\",\r\n  \"harga\": 750000\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/produk/{{id_produk_baru}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"produk",
+						"{{id_produk_baru}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Hapus Produk",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Data berhasil dihapus\", () => {\r",
+							" pm.expect(pm.response.code).to.be.oneOf([200, 204]);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/produk/{{id_produk_baru}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"produk",
+						"{{id_produk_baru}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
