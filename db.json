@@ -1,0 +1,10 @@
+{
+  "produk": [
+    {
+      "id": "1",
+      "nama": "Laptop",
+      "harga": 15000000
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
